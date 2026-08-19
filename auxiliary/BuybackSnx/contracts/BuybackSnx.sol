@@ -47,7 +47,8 @@ contract BuybackSnx is IFeeCollector {
             DecimalMath.UNIT + premium
         );
 
-        IERC20(snxToken).transferFrom(ERC2771Context._msgSender(), DEAD, snxAmount);
+        bool success = IERC20(snxToken).transferFrom(ERC2771Context._msgSender(), DEAD, snxAmount);
+        require(success, "BuybackSnx/transferFrom-failed");
         IERC20(usdToken).transfer(ERC2771Context._msgSender(), usdAmount);
 
         emit BuybackProcessed(ERC2771Context._msgSender(), snxAmount, usdAmount);
